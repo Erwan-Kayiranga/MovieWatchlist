@@ -8,15 +8,14 @@ namespace MovieWatchlist.Data.Models
     {
         public int Id { get; set; }
 
-        [Required]
         public int MovieId { get; set; }
         public Movie? Movie { get; set; }
 
-        [Required]
+      
         public string UserId { get; set; } = "";
         public IdentityUser? User { get; set; }   // <-- THIS enables User.Email
 
-        [Range(1, 10)]
+        [Range(1, 5)]
         public int Rating { get; set; }
 
         [Required, StringLength(1000)]

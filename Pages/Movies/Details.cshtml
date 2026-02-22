@@ -45,6 +45,7 @@ else
                 <th>Rating</th>
                 <th>Comment</th>
                 <th>Date</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
@@ -54,7 +55,11 @@ else
                 <td>@(r.User?.Email ?? r.UserId)</td>
                 <td>@r.Rating</td>
                 <td>@r.Comment</td>
-                <td>@r.CreatedAt</td>
+                <td>@r.CreatedAt.ToLocalTime()</td>
+                <td>
+                    <a asp-page="/Reviews/Edit" asp-route-id="@r.Id">Edit</a> |
+                    <a asp-page="/Reviews/Delete" asp-route-id="@r.Id">Delete</a>
+                </td>
             </tr>
         }
         </tbody>

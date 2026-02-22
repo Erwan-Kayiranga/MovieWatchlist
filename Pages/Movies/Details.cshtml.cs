@@ -3,14 +3,17 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using MovieWatchlist.Data;
 using MovieWatchlist.Data.Models;
-using System.Linq;
 
 namespace MovieWatchlist.Pages.Movies
 {
     public class DetailsModel : PageModel
     {
         private readonly AppDbContext _context;
-        public DetailsModel(AppDbContext context) => _context = context;
+
+        public DetailsModel(AppDbContext context)
+        {
+            _context = context;
+        }
 
         public Movie Movie { get; set; } = default!;
         public IList<Review> Reviews { get; set; } = new List<Review>();
@@ -24,7 +27,7 @@ namespace MovieWatchlist.Pages.Movies
 
             Reviews = await _context.Reviews
                 .Where(r => r.MovieId == Movie.Id)
-                .Include(r => r.User)
+                .Include(r => r.User) // enables r.User.Email
                 .OrderByDescending(r => r.CreatedAt)
                 .ToListAsync();
 

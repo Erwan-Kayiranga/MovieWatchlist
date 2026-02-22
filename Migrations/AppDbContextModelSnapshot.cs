@@ -292,6 +292,9 @@ namespace MovieWatchlist.Migrations
 
                     b.HasIndex("MovieId");
 
+                    b.HasIndex("UserId", "MovieId")
+                        .IsUnique();
+
                     b.ToTable("WatchlistItems");
                 });
 

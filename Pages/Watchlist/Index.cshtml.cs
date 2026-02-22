@@ -1,8 +1,6 @@
-using System.Collections.Generic;
-using System.Linq;
 using System.Security.Claims;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using MovieWatchlist.Data;
@@ -20,17 +18,39 @@ namespace MovieWatchlist.Pages.Watchlist
             _context = context;
         }
 
-        public IList<WatchlistItem> WatchlistItems { get; set; } = new List<WatchlistItem>();
+        public IList<WatchlistItem> Planned { get; set; } = new List<WatchlistItem>();
+        public IList<WatchlistItem> Watched { get; set; } = new List<WatchlistItem>();
 
         public async Task OnGetAsync()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            WatchlistItems = await _context.WatchlistItems
-                .Where(w => w.UserId == userId)
+            Planned = await _context.WatchlistItems
+                .Where(w => w.UserId == userId && w.Watched == false)
                 .Include(w => w.Movie)
                 .OrderByDescending(w => w.AddedAt)
                 .ToListAsync();
+
+            Watched = await _context.WatchlistItems
+                .Where(w => w.UserId == userId && w.Watched == true)
+                .Include(w => w.Movie)
+                .OrderByDescending(w => w.AddedAt)
+                .ToListAsync();
+        }
+
+        public async Task<IActionResult> OnPostMarkWatchedAsync(int id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var item = await _context.WatchlistItems
+                .FirstOrDefaultAsync(w => w.Id == id && w.UserId == userId);
+
+            if (item == null) return NotFound();
+
+            item.Watched = true;
+            await _context.SaveChangesAsync();
+
+            return RedirectToPage();
         }
     }
 }

@@ -1,11 +1,9 @@
-using System;
-using System.Linq;
 using System.Security.Claims;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using MovieWatchlist.Data;
 using MovieWatchlist.Data.Models;
 
@@ -22,42 +20,67 @@ namespace MovieWatchlist.Pages.Watchlist
         }
 
         [BindProperty]
-        public WatchlistItem WatchlistItem { get; set; } = new();
+        public WatchlistItem WatchlistItem { get; set; } = default!;
 
-        public IActionResult OnGet()
+        public async Task<IActionResult> OnGetAsync()
         {
-            ViewData["MovieId"] = new SelectList(_context.Movies.ToList(), "Id", "Title");
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            // Hide movies already in watchlist for this user (watched OR not watched)
+            var existingMovieIds = await _context.WatchlistItems
+                .Where(w => w.UserId == userId)
+                .Select(w => w.MovieId)
+                .ToListAsync();
+
+            var moviesToShow = await _context.Movies
+                .Where(m => !existingMovieIds.Contains(m.Id))
+                .OrderBy(m => m.Title)
+                .ToListAsync();
+
+            ViewData["MovieId"] = new SelectList(moviesToShow, "Id", "Title");
             return Page();
         }
 
         public async Task<IActionResult> OnPostAsync()
         {
-            // IMPORTANT:
-            // If your model has [Required] on UserId/AddedAt or navigation properties,
-            // ModelState will fail BEFORE we set them unless we remove them.
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            // These are set server-side
+            WatchlistItem.UserId = userId!;
+            WatchlistItem.Watched = false;
+            WatchlistItem.AddedAt = DateTime.UtcNow;
+
+            // Prevent validation from complaining about server-set fields
             ModelState.Remove("WatchlistItem.UserId");
             ModelState.Remove("WatchlistItem.AddedAt");
-            ModelState.Remove("WatchlistItem.Movie"); // if Movie nav is marked required anywhere
-
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (string.IsNullOrWhiteSpace(userId))
-            {
-                // if something is wrong with auth, force login
-                return Challenge();
-            }
-
-            WatchlistItem.UserId = userId;
-            WatchlistItem.AddedAt = DateTime.UtcNow;
+            ModelState.Remove("WatchlistItem.Movie");
 
             if (!ModelState.IsValid)
             {
-                // repopulate dropdown when returning the page
-                ViewData["MovieId"] = new SelectList(_context.Movies.ToList(), "Id", "Title");
+                // Reload dropdown same as GET
+                var existingMovieIds = await _context.WatchlistItems
+                    .Where(w => w.UserId == userId)
+                    .Select(w => w.MovieId)
+                    .ToListAsync();
+
+                var moviesToShow = await _context.Movies
+                    .Where(m => !existingMovieIds.Contains(m.Id))
+                    .OrderBy(m => m.Title)
+                    .ToListAsync();
+
+                ViewData["MovieId"] = new SelectList(moviesToShow, "Id", "Title");
                 return Page();
             }
 
-            _context.WatchlistItems.Add(WatchlistItem);
-            await _context.SaveChangesAsync();
+            // If already exists, do nothing (or redirect)
+            var exists = await _context.WatchlistItems
+                .AnyAsync(w => w.UserId == userId && w.MovieId == WatchlistItem.MovieId);
+
+            if (!exists)
+            {
+                _context.WatchlistItems.Add(WatchlistItem);
+                await _context.SaveChangesAsync();
+            }
 
             return RedirectToPage("./Index");
         }

@@ -1,31 +1,46 @@
 @page
 @model MovieWatchlist.Pages.Reviews.CreateModel
 @{
-    ViewData["Title"] = "Write a Review";
+    ViewData["Title"] = "Add Review";
 }
 
-<h1>Write a Review</h1>
+<h1>Add Review</h1>
 
-<form method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+@if (Model.Movie != null)
+{
+    <h4>@Model.Movie.Title (@Model.Movie.Year)</h4>
+}
 
-    <input type="hidden" asp-for="Review.MovieId" />
+<hr />
 
-    <div class="mb-3">
-        <label asp-for="Review.Rating" class="form-label"></label>
-        <input asp-for="Review.Rating" class="form-control" />
-        <span asp-validation-for="Review.Rating" class="text-danger"></span>
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <input type="hidden" asp-for="Review.MovieId" />
+
+            <div class="form-group">
+                <label asp-for="Review.Rating" class="control-label"></label>
+                <input asp-for="Review.Rating" class="form-control" />
+                <span asp-validation-for="Review.Rating" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-2">
+                <label asp-for="Review.Comment" class="control-label"></label>
+                <textarea asp-for="Review.Comment" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Review.Comment" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <button type="submit" class="btn btn-primary">Save Review</button>
+                <a class="btn btn-secondary"
+                   asp-page="/Movies/Details"
+                   asp-route-id="@Model.Review.MovieId">Cancel</a>
+            </div>
+        </form>
     </div>
-
-    <div class="mb-3">
-        <label asp-for="Review.Comment" class="form-label"></label>
-        <textarea asp-for="Review.Comment" class="form-control" rows="4"></textarea>
-        <span asp-validation-for="Review.Comment" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Submit</button>
-    <a class="btn btn-secondary" asp-page="/Movies/Details" asp-route-id="@Model.Review.MovieId">Cancel</a>
-</form>
+</div>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
