@@ -1,0 +1,40 @@
+@page
+@model MovieWatchlist.Pages.Watchlist.IndexModel
+@{
+    ViewData["Title"] = "My Watchlist";
+}
+
+<h1>My Watchlist</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Add New</a>
+</p>
+
+@if (Model.WatchlistItems == null || Model.WatchlistItems.Count == 0)
+{
+    <div class="alert alert-info">
+        Your watchlist is empty. Click <b>Add New</b> to add a movie.
+    </div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Movie</th>
+                <th>Watched</th>
+                <th>Added</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.WatchlistItems)
+        {
+            <tr>
+                <td>@item.Movie?.Title</td>
+                <td>@(item.Watched ? "Yes" : "No")</td>
+                <td>@item.AddedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
