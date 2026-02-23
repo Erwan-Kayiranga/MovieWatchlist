@@ -1,0 +1,32 @@
+@page "/Admin"
+@model MovieWatchlist.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h1>Admin Dashboard</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h4>Total Users</h4>
+            <p>@Model.TotalUsers</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h4>Total Movies</h4>
+            <p>@Model.TotalMovies</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h4>Total Reviews</h4>
+            <p>@Model.TotalReviews</p>
+        </div>
+    </div>
+</div>
+
+<hr />
+<a class="btn btn-primary" asp-page="/Admin/Users/Index">Manage Users</a>
+<a class="btn btn-secondary" asp-page="/Admin/Reviews/Index">Moderate Reviews</a>

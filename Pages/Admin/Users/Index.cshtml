@@ -1,0 +1,32 @@
+@page
+@model MovieWatchlist.Pages.Admin.Users.IndexModel
+
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<h1>Manage Users</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Must change password</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model.Users)
+    {
+        <tr>
+            <td>@u.Email</td>
+            <td>@(u.MustChangePassword ? "Yes" : "No")</td>
+            <td>
+                <a class="btn btn-sm btn-primary" asp-page="./Edit" asp-route-id="@u.Id">Edit</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<a class="btn btn-secondary" asp-page="/Admin/Dashboard">Back to Dashboard</a>
