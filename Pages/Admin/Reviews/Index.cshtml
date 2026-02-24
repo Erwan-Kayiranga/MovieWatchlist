@@ -4,55 +4,90 @@
     ViewData["Title"] = "Admin - Reviews";
 }
 
-<h1>Reviews</h1>
+<div class="page-title">
+    <div>
+        <h1 class="mb-1">Moderate Reviews</h1>
+        <div class="page-subtitle">Hide/unhide or delete abusive content</div>
+    </div>
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Movie</th>
-            <th>User</th>
-            <th>Rating</th>
-            <th>Comment</th>
-            <th>Date</th>
-            <th>Status</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var r in Model.Reviews)
-{
-        <tr>
-            <td>@(r.Movie?.Title ?? $"MovieId={r.MovieId}")</td>
-            <td>@(r.User?.Email ?? r.UserId)</td>
-            <td>@r.Rating</td>
-            <td style="max-width:420px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                @r.Comment
-            </td>
-            <td>@r.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
-            <td>
-                @if (r.IsHidden)
-                {
-                    <span class="badge bg-secondary">Hidden</span>
-                }
-                else
-                {
-                    <span class="badge bg-success">Visible</span>
-                }
-            </td>
-            <td class="d-flex gap-2">
-                <form method="post" asp-page-handler="ToggleHide">
-                    <input type="hidden" name="id" value="@r.Id" />
-                    <button class="btn btn-sm btn-warning" type="submit">
-                        @(r.IsHidden ? "Unhide" : "Hide")
-                    </button>
-                </form>
+    <div class="d-flex gap-2 align-items-center">
+        <span class="badge-soft">
+            <i class="bi bi-chat-square-text"></i>
+            @Model.Reviews.Count
+        </span>
 
-                <form method="post" asp-page-handler="Delete" onsubmit="return confirm('Delete this review permanently?');">
-                    <input type="hidden" name="id" value="@r.Id" />
-                    <button class="btn btn-sm btn-danger" type="submit">Delete</button>
-                </form>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+        <a class="btn btn-secondary" asp-page="/Admin/Dashboard">
+            <i class="bi bi-arrow-left me-1"></i> Dashboard
+        </a>
+    </div>
+</div>
+
+<div class="glass p-3 p-md-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle table-glass mb-0">
+            <thead>
+                <tr>
+                    <th>Movie</th>
+                    <th>User</th>
+                    <th class="text-nowrap">Rating</th>
+                    <th>Comment</th>
+                    <th class="text-nowrap">Date</th>
+                    <th class="text-nowrap">Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            @foreach (var r in Model.Reviews)
+            {
+                <tr>
+                    <td class="fw-semibold">@(r.Movie?.Title ?? $"MovieId={r.MovieId}")</td>
+                    <td class="text-muted">@(r.User?.Email ?? r.UserId)</td>
+
+                    <td class="text-nowrap">
+                        <span class="badge-soft">
+                            <i class="bi bi-star-fill"></i> @r.Rating
+                        </span>
+                    </td>
+
+                    <td class="text-muted" style="max-width:420px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                        @r.Comment
+                    </td>
+
+                    <td class="text-nowrap text-muted">@r.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+
+                    <td class="text-nowrap">
+                        @if (r.IsHidden)
+                        {
+                            <span class="badge-soft"><i class="bi bi-eye-slash"></i> Hidden</span>
+                        }
+                        else
+                        {
+                            <span class="badge-soft"><i class="bi bi-eye"></i> Visible</span>
+                        }
+                    </td>
+
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-2">
+                            <form method="post" asp-page-handler="ToggleHide">
+                                <input type="hidden" name="id" value="@r.Id" />
+                                <button class="btn btn-sm btn-outline-light" type="submit">
+                                    <i class="bi @(r.IsHidden ? "bi-eye" : "bi-eye-slash") me-1"></i>
+                                    @(r.IsHidden ? "Unhide" : "Hide")
+                                </button>
+                            </form>
+
+                            <form method="post" asp-page-handler="Delete" onsubmit="return confirm('Delete this review permanently?');">
+                                <input type="hidden" name="id" value="@r.Id" />
+                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                    <i class="bi bi-trash3 me-1"></i> Delete
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

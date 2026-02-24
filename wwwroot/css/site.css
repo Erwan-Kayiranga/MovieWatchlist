@@ -1,22 +1,248 @@
-html {
-  font-size: 14px;
+:root{
+  --bg1: #0b1220;
+  --bg2: #1b2a5a;
+  --accent: #7c3aed;
+  --accent2: #22d3ee;
+  --glass: rgba(255,255,255,.10);
+  --glass-border: rgba(255,255,255,.18);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.70);
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+/* Base */
+html, body { height: 100%; }
+body{
+  color: var(--text);
+  background:
+    radial-gradient(1100px circle at 15% 15%, rgba(124,58,237,.35), transparent 55%),
+    radial-gradient(900px circle at 85% 20%, rgba(34,211,238,.25), transparent 55%),
+    radial-gradient(1000px circle at 50% 90%, rgba(99,102,241,.20), transparent 60%),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+a { color: rgba(255,255,255,.9); }
+a:hover { color: rgba(255,255,255,1); }
+
+.page-shell{
+  padding: 24px 0 48px;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+h1,h2,h3,h4 { letter-spacing: .2px; }
+.small-muted { color: var(--muted); }
+
+/* Glass utility */
+.glass{
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 16px 40px rgba(0,0,0,.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 18px;
 }
 
-body {
-  margin-bottom: 60px;
+/* Navbar */
+.navbar.glass-nav{
+  background: rgba(10,15,30,.45) !important;
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 18px;
+  margin-top: 14px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.22);
+}
+
+.navbar .nav-link{
+  color: rgba(255,255,255,.82) !important;
+  border-radius: 12px;
+  padding: .45rem .75rem;
+}
+.navbar .nav-link:hover{
+  color: rgba(255,255,255,.98) !important;
+  background: rgba(255,255,255,.06);
+}
+.navbar-brand{
+  color: rgba(255,255,255,.95) !important;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+/* Buttons */
+.btn{
+  border-radius: 14px;
+  padding: .55rem .9rem;
+  border: 1px solid rgba(255,255,255,.14);
+}
+
+.btn-primary{
+  background: linear-gradient(135deg, var(--accent), #4f46e5);
+  border: none;
+}
+
+.btn-secondary{
+  background: rgba(255,255,255,.10);
+}
+
+.btn-outline-light{
+  border: 1px solid rgba(255,255,255,.22);
+  color: rgba(255,255,255,.90);
+}
+.btn-outline-light:hover{
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.30);
+  color: rgba(255,255,255,.98);
+}
+
+/* Outline danger tuned for dark/glass */
+.btn-outline-danger{
+  border: 1px solid rgba(239,68,68,.45);
+  color: rgba(255,255,255,.90);
+}
+.btn-outline-danger:hover{
+  background: rgba(239,68,68,.18);
+  border-color: rgba(239,68,68,.65);
+  color: rgba(255,255,255,.98);
+}
+
+/* Glow */
+.btn-glow{
+  box-shadow: 0 10px 28px rgba(124,58,237,.22);
+}
+.btn-glow:hover{
+  box-shadow: 0 12px 34px rgba(34,211,238,.18);
+}
+
+/* Cards */
+.card,
+.card.glass{
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.20);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text);
+}
+
+.stat-card{ padding: 18px; }
+.stat-value{ font-size: 2rem; font-weight: 800; }
+.stat-label{ color: var(--muted); }
+
+/* Forms */
+.form-control, .form-select, textarea{
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.14);
+  color: var(--text);
+  border-radius: 14px;
+}
+.form-control::placeholder, textarea::placeholder{
+  color: rgba(255,255,255,.55);
+}
+.form-control:focus, .form-select:focus, textarea:focus{
+  background: rgba(255,255,255,.10);
+  color: var(--text);
+  border-color: rgba(34,211,238,.55);
+  box-shadow: 0 0 0 .2rem rgba(34,211,238,.15);
+}
+label { color: var(--muted); }
+
+.input-group-text{
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.14);
+  color: rgba(255,255,255,.80);
+  border-radius: 14px;
+}
+
+/* Tables */
+.table{
+  color: var(--text);
+}
+.table thead th{
+  color: rgba(255,255,255,.85);
+  border-bottom: 1px solid rgba(255,255,255,.14);
+}
+.table td, .table th{
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+.table-hover tbody tr:hover{
+  background: rgba(255,255,255,.06);
+}
+
+/* Table glass treatment */
+.table-glass{
+  border-collapse: separate;
+  border-spacing: 0 10px; /* spacing between rows */
+}
+.table-glass thead th{
+  border: none;
+}
+.table-glass tbody tr{
+  background: rgba(255,255,255,.04);
+}
+.table-glass tbody tr td{
+  border-top: 1px solid rgba(255,255,255,.10);
+  border-bottom: 1px solid rgba(255,255,255,.10);
+}
+.table-glass tbody tr td:first-child{
+  border-left: 1px solid rgba(255,255,255,.10);
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
+}
+.table-glass tbody tr td:last-child{
+  border-right: 1px solid rgba(255,255,255,.10);
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+/* Badges */
+.badge-soft{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: .35rem .6rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.14);
+  color: rgba(255,255,255,.88);
+  font-size: .85rem;
+  line-height: 1;
+}
+
+/* Page titles layout */
+.page-title{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.page-subtitle{
+  color: var(--muted);
+}
+
+/* Nice dividers */
+.hr-glass{
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+  margin: 18px 0;
+}
+
+/* Extra utilities */
+.table-glass{
+  background: rgba(255,255,255,.04);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.badge-soft{
+  display: inline-block;
+  padding: .35rem .6rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.14);
+  color: rgba(255,255,255,.88);
+}
+
+.btn-glow{
+  box-shadow: 0 10px 28px rgba(124,58,237,.25);
 }

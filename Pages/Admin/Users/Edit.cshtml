@@ -4,63 +4,131 @@
     ViewData["Title"] = "Admin - Manage User";
 }
 
-<h1>Manage User</h1>
+<div class="page-title">
+    <div>
+        <h1 class="mb-1">Manage User</h1>
+        <div class="page-subtitle">Update role, lock status, and security actions</div>
+    </div>
 
-<div class="mb-3">
-    <strong>Email:</strong> @Model.TargetUser.Email <br />
-    <strong>Created:</strong> @(Model.TargetUser.CreatedAt.ToString("yyyy-MM-dd HH:mm")) <br />
-    <strong>Last login:</strong> @(Model.TargetUser.LastLoginAt?.ToString("yyyy-MM-dd HH:mm") ?? "-") <br />
-    <strong>LockoutEnd:</strong> @(Model.TargetUser.LockoutEnd?.ToString() ?? "-")
+    <a class="btn btn-secondary" asp-page="./Index">
+        <i class="bi bi-arrow-left me-1"></i> Back
+    </a>
+</div>
+
+<div class="glass p-3 p-md-4 mb-4">
+    <div class="d-flex flex-column gap-2">
+        <div class="badge-soft align-self-start">
+            <i class="bi bi-envelope"></i>
+            <span class="ms-1">@Model.TargetUser.Email</span>
+        </div>
+
+        <div class="row g-3 mt-1">
+            <div class="col-md-3">
+                <div class="small-muted">Created</div>
+                <div class="fw-semibold">@Model.TargetUser.CreatedAt.ToString("yyyy-MM-dd HH:mm")</div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="small-muted">Last login</div>
+                <div class="fw-semibold">@(Model.TargetUser.LastLoginAt?.ToString("yyyy-MM-dd HH:mm") ?? "-")</div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="small-muted">LockoutEnd</div>
+                <div class="fw-semibold">@(Model.TargetUser.LockoutEnd?.ToString() ?? "-")</div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="small-muted">User ID</div>
+                <div class="fw-semibold text-truncate" title="@Model.TargetUser.Id">@Model.TargetUser.Id</div>
+            </div>
+        </div>
+    </div>
 </div>
 
 @if (!ViewData.ModelState.IsValid)
 {
-    <div class="alert alert-danger">
+    <div class="glass p-3 mb-4" style="border-color: rgba(239,68,68,.35);">
+        <div class="fw-semibold mb-2"><i class="bi bi-exclamation-octagon me-2"></i>Validation errors</div>
         @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
         {
-            <div>@err.ErrorMessage</div>
+            <div class="text-danger">@err.ErrorMessage</div>
         }
     </div>
 }
 
-<form method="post" asp-page-handler="Save" class="mb-3">
-    <input type="hidden" asp-for="Id" />
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="glass p-3 p-md-4 h-100">
+            <h4 class="mb-3"><i class="bi bi-sliders me-2"></i>Account Settings</h4>
 
-    <div class="form-check mb-2">
-        <input class="form-check-input" asp-for="MakeAdmin" />
-        <label class="form-check-label" asp-for="MakeAdmin">Admin role</label>
+            <form method="post" asp-page-handler="Save">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-check mb-2">
+                    <input class="form-check-input" asp-for="MakeAdmin" />
+                    <label class="form-check-label" asp-for="MakeAdmin">
+                        <i class="bi bi-shield-lock me-1"></i> Admin role
+                    </label>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input" asp-for="LockAccount" />
+                    <label class="form-check-label" asp-for="LockAccount">
+                        <i class="bi bi-lock me-1"></i> Lock account (30 days)
+                    </label>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary btn-glow" type="submit">
+                        <i class="bi bi-save me-1"></i> Save changes
+                    </button>
+
+                    <a class="btn btn-secondary" asp-page="./Index">
+                        <i class="bi bi-arrow-left me-1"></i> Back
+                    </a>
+                </div>
+            </form>
+        </div>
     </div>
 
-    <div class="form-check mb-3">
-        <input class="form-check-input" asp-for="LockAccount" />
-        <label class="form-check-label" asp-for="LockAccount">Lock account (30 days)</label>
+    <div class="col-lg-6">
+        <div class="glass p-3 p-md-4 h-100">
+            <h4 class="mb-3"><i class="bi bi-shield-exclamation me-2"></i>Security Actions</h4>
+
+            <div class="d-flex flex-column gap-2">
+                <form method="post" asp-page-handler="UnlockNow">
+                    <input type="hidden" asp-for="Id" />
+                    <button class="btn btn-outline-light w-100" type="submit">
+                        <i class="bi bi-unlock me-1"></i> Unlock now
+                    </button>
+                </form>
+
+                <form method="post" asp-page-handler="ForceReset">
+                    <input type="hidden" asp-for="Id" />
+                    <button class="btn btn-outline-light w-100" type="submit">
+                        <i class="bi bi-key me-1"></i> Force Password Reset
+                    </button>
+                </form>
+
+                <form method="post" asp-page-handler="Delete"
+                      onsubmit="return confirm('Are you sure you want to permanently delete this account?');">
+                    <input type="hidden" asp-for="Id" />
+                    <button class="btn btn-outline-danger w-100" type="submit">
+                        <i class="bi bi-trash3 me-1"></i> Delete account
+                    </button>
+                </form>
+            </div>
+
+            @if (Model.GeneratedResetLink != null)
+            {
+                <div class="glass p-3 mt-3" style="border-color: rgba(245,158,11,.35);">
+                    <div class="fw-semibold mb-2">
+                        <i class="bi bi-link-45deg me-2"></i> Reset Link (Dev Only)
+                    </div>
+                    <a href="@Model.GeneratedResetLink">@Model.GeneratedResetLink</a>
+                </div>
+            }
+        </div>
     </div>
-
-    <button class="btn btn-primary" type="submit">Save changes</button>
-    <a class="btn btn-secondary" asp-page="./Index">Back</a>
-</form>
-
-<form method="post" asp-page-handler="UnlockNow" class="mb-3">
-    <input type="hidden" asp-for="Id" />
-    <button class="btn btn-warning" type="submit">Unlock now</button>
-</form>
-
-<form method="post" asp-page-handler="Delete" onsubmit="return confirm('Are you sure you want to permanently delete this account?');">
-    <input type="hidden" asp-for="Id" />
-    <button class="btn btn-danger" type="submit">Delete account</button>
-</form>
-
-<form method="post" asp-page-handler="ForceReset" class="mb-3">
-    <input type="hidden" asp-for="Id" />
-    <button class="btn btn-info" type="submit">
-        Force Password Reset
-    </button>
-</form>
-
-@if (Model.GeneratedResetLink != null)
-{
-    <div class="alert alert-warning">
-        <strong>Reset Link (Dev Only):</strong><br />
-        <a href="@Model.GeneratedResetLink">@Model.GeneratedResetLink</a>
-    </div>
-}
+</div>

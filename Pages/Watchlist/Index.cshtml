@@ -4,76 +4,106 @@
     ViewData["Title"] = "Watchlist";
 }
 
-<h1>Watchlist</h1>
+<div class="page-title">
+    <div>
+        <h1 class="mb-1">Watchlist</h1>
+        <div class="page-subtitle">Plan what to watch next and track what you’ve finished</div>
+    </div>
 
-<p>
-    <a class="btn btn-primary" asp-page="Create">Add Movie</a>
-</p>
+    <div class="d-flex gap-2 align-items-center">
+        <span class="badge-soft">
+            <i class="bi bi-bookmark-star"></i>
+            Planned: @Model.Planned.Count
+        </span>
+        <span class="badge-soft">
+            <i class="bi bi-check2-circle"></i>
+            Watched: @Model.Watched.Count
+        </span>
 
-<h3>Plan to Watch</h3>
-@if (!Model.Planned.Any())
-{
-    <p>No movies in your watchlist.</p>
-}
-else
-{
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Movie</th>
-                <th>Added</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-        @foreach (var item in Model.Planned)
-        {
-            <tr>
-                <td>
-                    <a asp-page="/Movies/Details" asp-route-id="@item.MovieId">
-                        @item.Movie!.Title (@item.Movie.Year)
-                    </a>
-                </td>
-                <td>@item.AddedAt</td>
-                <td>
-                    <form method="post" asp-page-handler="MarkWatched" asp-route-id="@item.Id" style="display:inline;">
-                        <button type="submit" class="btn btn-success btn-sm">Mark Watched</button>
-                    </form>
-                </td>
-            </tr>
-        }
-        </tbody>
-    </table>
-}
+        <a class="btn btn-primary btn-glow" asp-page="Create">
+            <i class="bi bi-plus-lg me-1"></i> Add Movie
+        </a>
+    </div>
+</div>
 
-<hr />
+<div class="glass p-3 p-md-4 mb-4">
+    <h3 class="mb-3"><i class="bi bi-clock-history me-2"></i>Plan to Watch</h3>
 
-<h3>Watched</h3>
-@if (!Model.Watched.Any())
-{
-    <p>No watched movies yet.</p>
-}
-else
-{
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Movie</th>
-                <th>Added</th>
-            </tr>
-        </thead>
-        <tbody>
-        @foreach (var item in Model.Watched)
-        {
-            <tr>
-                <td>
-                    <a asp-page="/Movies/Details" asp-route-id="@item.MovieId">
-                        @item.Movie!.Title (@item.Movie.Year)
-                    </a>
-                </td>
-                <td>@item.AddedAt</td>
-            </tr>
-        }
-        </tbody>
-    </table>
-}
+    @if (!Model.Planned.Any())
+    {
+        <div class="small-muted">No movies in your planned watchlist.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle table-glass mb-0">
+                <thead>
+                    <tr>
+                        <th>Movie</th>
+                        <th class="text-nowrap">Added</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                @foreach (var item in Model.Planned)
+                {
+                    <tr>
+                        <td class="fw-semibold">
+                            <a asp-page="/Movies/Details" asp-route-id="@item.MovieId">
+                                @item.Movie!.Title (@item.Movie.Year)
+                            </a>
+                        </td>
+
+                        <td class="text-nowrap text-muted">@item.AddedAt.ToLocalTime()</td>
+
+                        <td class="text-end">
+                            <form method="post" asp-page-handler="MarkWatched" asp-route-id="@item.Id" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-primary btn-glow">
+                                    <i class="bi bi-check2 me-1"></i> Mark Watched
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<div class="glass p-3 p-md-4">
+    <h3 class="mb-3"><i class="bi bi-check2-circle me-2"></i>Watched</h3>
+
+    @if (!Model.Watched.Any())
+    {
+        <div class="small-muted">No watched movies yet.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle table-glass mb-0">
+                <thead>
+                    <tr>
+                        <th>Movie</th>
+                        <th class="text-nowrap">Added</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                @foreach (var item in Model.Watched)
+                {
+                    <tr>
+                        <td class="fw-semibold">
+                            <a asp-page="/Movies/Details" asp-route-id="@item.MovieId">
+                                @item.Movie!.Title (@item.Movie.Year)
+                            </a>
+                        </td>
+                        <td class="text-nowrap text-muted">@item.AddedAt.ToLocalTime()</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

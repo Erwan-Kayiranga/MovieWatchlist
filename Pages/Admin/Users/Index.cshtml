@@ -1,32 +1,68 @@
 @page
 @model MovieWatchlist.Pages.Admin.Users.IndexModel
-
 @{
     ViewData["Title"] = "Manage Users";
 }
 
-<h1>Manage Users</h1>
+<div class="page-title">
+    <div>
+        <h1 class="mb-1">Manage Users</h1>
+        <div class="page-subtitle">Roles, lockouts, and forced password resets</div>
+    </div>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Email</th>
-            <th>Must change password</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-    @foreach (var u in Model.Users)
-    {
-        <tr>
-            <td>@u.Email</td>
-            <td>@(u.MustChangePassword ? "Yes" : "No")</td>
-            <td>
-                <a class="btn btn-sm btn-primary" asp-page="./Edit" asp-route-id="@u.Id">Edit</a>
-            </td>
-        </tr>
-    }
-    </tbody>
-</table>
+    <div class="d-flex gap-2 align-items-center">
+        <span class="badge-soft">
+            <i class="bi bi-people"></i>
+            @Model.Users.Count
+        </span>
+        <a class="btn btn-secondary" asp-page="/Admin/Dashboard">
+            <i class="bi bi-arrow-left me-1"></i> Dashboard
+        </a>
+    </div>
+</div>
 
-<a class="btn btn-secondary" asp-page="/Admin/Dashboard">Back to Dashboard</a>
+<div class="glass p-3 p-md-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle table-glass mb-0">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th class="text-nowrap">Must Change Password</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            @foreach (var u in Model.Users)
+            {
+                <tr>
+                    <td class="fw-semibold">
+                        <i class="bi bi-person-circle me-2"></i>@u.Email
+                    </td>
+
+                    <td class="text-nowrap">
+                        @if (u.MustChangePassword)
+                        {
+                            <span class="badge-soft">
+                                <i class="bi bi-exclamation-triangle"></i> Yes
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge-soft">
+                                <i class="bi bi-check2-circle"></i> No
+                            </span>
+                        }
+                    </td>
+
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-light" asp-page="./Edit" asp-route-id="@u.Id">
+                            <i class="bi bi-sliders me-1"></i> Manage
+                        </a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

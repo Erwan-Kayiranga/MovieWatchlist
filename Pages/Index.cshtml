@@ -1,10 +1,99 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="page-title">
+    <div>
+        <h1 class="mb-1">MovieWatchlist</h1>
+        <div class="small-muted">Track movies, reviews, and your watchlist — in one place.</div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a class="btn btn-primary btn-glow" asp-page="/Movies/Index">
+            <i class="bi bi-film me-1"></i> Browse Movies
+        </a>
+        <a class="btn btn-secondary" asp-page="/Watchlist/Index">
+            <i class="bi bi-bookmark-star me-1"></i> Watchlist
+        </a>
+    </div>
+</div>
+
+<div class="glass p-4 p-md-5 mb-4">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+            <h2 class="mb-2">Your personal movie tracker</h2>
+            <p class="small-muted mb-3">
+                Add movies, write reviews, and keep a watchlist. Mark watched items and come back later to rate.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-light" asp-page="/Movies/Create">
+                    <i class="bi bi-plus-circle me-1"></i> Add a movie
+                </a>
+                <a class="btn btn-outline-light" asp-page="/Movies/Index">
+    <i class="bi bi-film me-1"></i> Choose Movie to Review
+</a>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="glass p-3">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="fw-semibold">Quick actions</div>
+                    <span class="badge rounded-pill" style="background: rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18);">
+                        <i class="bi bi-lightning-charge me-1"></i> Fast
+                    </span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <a class="btn btn-primary" asp-page="/Movies/Index">
+                        <i class="bi bi-collection-play me-1"></i> Movies
+                    </a>
+                    <a class="btn btn-secondary" asp-page="/Watchlist/Index">
+                        <i class="bi bi-check2-square me-1"></i> Watchlist
+                    </a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="btn btn-outline-light" asp-area="Identity" asp-page="/Account/Manage/Index">
+                            <i class="bi bi-person-gear me-1"></i> Account Settings
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-light" asp-area="Identity" asp-page="/Account/Login">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="glass stat-card">
+            <div class="stat-label mb-1"><i class="bi bi-film me-1"></i> Movies</div>
+            <div class="stat-value">Manage titles</div>
+            <div class="small-muted">Create, edit, view details</div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="glass stat-card">
+            <div class="stat-label mb-1"><i class="bi bi-bookmark-star me-1"></i> Watchlist</div>
+            <div class="stat-value">Plan & track</div>
+            <div class="small-muted">Mark watched, separate lists</div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="glass stat-card">
+            <div class="stat-label mb-1"><i class="bi bi-chat-left-text me-1"></i> Reviews</div>
+            <div class="stat-value">Share opinions</div>
+            <div class="small-muted">Rate, comment, moderate (Admin)</div>
+        </div>
+    </div>
 </div>
